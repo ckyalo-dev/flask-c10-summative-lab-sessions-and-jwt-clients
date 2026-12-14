@@ -17,7 +17,7 @@ def fits_bcrypt(value):
 
 class UserSchema(Schema):
     id = fields.Int(dump_only=True)
-    username = fields.Str(required=True, validate=[validate.Length(min=3, max=30), not_blank])
+    username = fields.Str(required=True, validate=[validate.Length(min=3, max=30), validate.Regexp(r"^\S+$", error="No spaces allowed.")])
     password = fields.Str(
         required=True, load_only=True, validate=[validate.Length(min=6), fits_bcrypt]
     )
