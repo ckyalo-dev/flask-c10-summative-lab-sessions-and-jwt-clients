@@ -8,7 +8,7 @@ api.add_resource(Login, "/login")
 api.add_resource(CheckSession, "/check_session")
 api.add_resource(Logout, "/logout")
 api.add_resource(ExpenseList, "/expenses")
-api.add_resource(ExpenseDetail, "/expenses/<int:expense_id>")
+api.add_resource(ExpenseDetail, "/expenses/<int(max=999999999):expense_id>")
 
 if __name__ == "__main__":
     app.run(port=5555, debug=True)
