@@ -41,7 +41,7 @@ class ExpenseList(Resource):
             db.select(Expense)
             .filter_by(user_id=session["user_id"])
             .order_by(Expense.spent_on.desc(), Expense.id.desc()),
-            page=request.args.get("page", 1, type=int),
+            page=min(request.args.get("page", 1, type=int), 1000000),
             per_page=request.args.get("per_page", 10, type=int),
             max_per_page=100,
             error_out=False,
